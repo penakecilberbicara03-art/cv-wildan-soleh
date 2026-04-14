@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wildan Soleh | Editorial Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#1a1c1e',
+                        forest: '#14261d',
+                        cream: '#f4f1ea',
+                        accent: '#d4af37'
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Grainy Texture Effect */
+        .grainy::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+            z-index: 50;
+        }
+
+        .scroll-progress {
+            height: 4px;
+            background: #d4af37;
+            position: fixed;
+            top: 0; left: 0;
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-cream font-sans grainy">
+
+    <div id="progress" class="scroll-progress"></div>
+
+    <nav class="fixed w-full z-40 border-b border-cream/10 bg-charcoal/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <span class="font-serif italic text-xl">W. Soleh</span>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest">
+                <a href="#about" class="hover:text-accent transition">Prologue</a>
+                <a href="#skills" class="hover:text-accent transition">Liner Notes</a>
+                <a href="#bookshelf" class="hover:text-accent transition">Bookshelf</a>
+                <a href="#giglog" class="hover:text-accent transition">Gig Log</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="min-height-[90vh] pt-32 pb-20 px-6 max-w-6xl mx-auto flex flex-col justify-center">
+        <div class="fade-in">
+            <h1 class="font-serif text-7xl md:text-9xl font-black mb-8 leading-tight">
+                Wildan <br> <span class="italic text-accent">Soleh.</span>
+            </h1>
+            
+            <div class="border-t border-b border-cream/20 py-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex items-center gap-4">
+                    <span class="font-serif italic text-accent">01.</span>
+                    <span class="uppercase tracking-tighter text-lg font-semibold">Tech Enthusiast</span>
+                </div>
+                <div class="flex items-center gap-4 border-l-0 md:border-l border-cream/20 md:pl-8">
+                    <span class="font-serif italic text-accent">02.</span>
+                    <span class="uppercase tracking-tighter text-lg font-semibold">Book Worm</span>
+                </div>
+                <div class="flex items-center gap-4 border-l-0 md:border-l border-cream/20 md:pl-8">
+                    <span class="font-serif italic text-accent">03.</span>
+                    <span class="uppercase tracking-tighter text-lg font-semibold">Guitarist</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+        
+        <section id="about" class="py-20 grid md:grid-cols-2 gap-12 items-center fade-in">
+            <div>
+                <h2 class="font-serif text-4xl mb-6">The Prologue.</h2>
+                <p class="text-lg text-cream/70 leading-relaxed mb-6">
+                    Seorang mahasiswa Sistem Informasi yang percaya bahwa kode program adalah puisi modern. Di antara barisan logika algoritma, Wildan menemukan harmoni layaknya sebuah progresi akor gitar yang sempurna.
+                </p>
+                <div class="flex gap-4">
+                    <i data-lucide="book-open" class="text-accent"></i>
+                    <i data-lucide="music" class="text-accent"></i>
+                    <i data-lucide="pen-tool" class="text-accent"></i>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="aspect-[4/5] bg-forest rounded-sm border-[12px] border-cream/5 shadow-2xl overflow-hidden grayscale hover:grayscale-0 transition duration-700">
+                    <img src="https://via.placeholder.com/600x800" alt="Wildan Soleh" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 fade-in">
+            <h2 class="font-serif text-4xl mb-12 text-center">Liner Notes: <span class="italic text-accent">Skills.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 border border-cream/10 bg-forest/20 hover:bg-forest/40 transition">
+                    <h3 class="font-serif text-2xl mb-4 italic">Frontend as Lead Guitar</h3>
+                    <p class="text-sm text-cream/60 mb-6">Mengatur melodi visual menggunakan HTML, CSS, dan JavaScript agar interface bernyanyi dengan indah.</p>
+                    <div class="w-full bg-cream/5 h-1">
+                        <div class="bg-accent h-1 w-[85%]"></div>
+                    </div>
+                </div>
+                <div class="p-8 border border-cream/10 bg-forest/20 hover:bg-forest/40 transition">
+                    <h3 class="font-serif text-2xl mb-4 italic">Database as Rhythm Section</h3>
+                    <p class="text-sm text-cream/60 mb-6">Menjaga fondasi data tetap kokoh dan sinkron seperti detak drum dan dentuman bass yang stabil.</p>
+                    <div class="w-full bg-cream/5 h-1">
+                        <div class="bg-accent h-1 w-[70%]"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bookshelf" class="py-20 fade-in">
+            <h2 class="font-serif text-4xl mb-12 italic">Currently <span class="not-italic">Reading.</span></h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="group cursor-pointer">
+                    <div class="aspect-[2/3] bg-forest border-l-4 border-accent mb-4 shadow-xl group-hover:translate-x-2 transition"></div>
+                    <h4 class="font-serif text-lg">Clean Code</h4>
+                    <p class="text-xs text-cream/50 uppercase tracking-widest">Robert C. Martin</p>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="aspect-[2/3] bg-zinc-800 border-l-4 border-accent/50 mb-4 shadow-xl group-hover:translate-x-2 transition"></div>
+                    <h4 class="font-serif text-lg">Bumi Manusia</h4>
+                    <p class="text-xs text-cream/50 uppercase tracking-widest">Pramoedya A. Toer</p>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="aspect-[2/3] bg-forest border-l-4 border-accent mb-4 shadow-xl group-hover:translate-x-2 transition"></div>
+                    <h4 class="font-serif text-lg">The Pragmatic Programmer</h4>
+                    <p class="text-xs text-cream/50 uppercase tracking-widest">Andrew Hunt</p>
+                </div>
+                <div class="group cursor-pointer">
+                    <div class="aspect-[2/3] bg-zinc-800 border-l-4 border-accent/50 mb-4 shadow-xl group-hover:translate-x-2 transition"></div>
+                    <h4 class="font-serif text-lg">Filosofi Teras</h4>
+                    <p class="text-xs text-cream/50 uppercase tracking-widest">Henry Manampiring</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="giglog" class="py-20 border-t border-cream/10 fade-in">
+            <h2 class="font-serif text-4xl mb-12">The Gig Log.</h2>
+            <div class="space-y-12">
+                <div class="flex flex-col md:flex-row md:items-center justify-between group">
+                    <div>
+                        <span class="text-accent font-serif italic text-xl">2025 — Present</span>
+                        <h3 class="text-2xl font-bold uppercase tracking-tighter">Universitas Komputama Cilacap</h3>
+                        <p class="text-cream/60">Mahasiswa Sistem Informasi & Aktivis Forum Diskusi</p>
+                    </div>
+                    <div class="hidden md:block opacity-0 group-hover:opacity-100 transition duration-500">
+                        <i data-lucide="arrow-right" class="w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between group">
+                    <div>
+                        <span class="text-accent font-serif italic text-xl">2026</span>
+                        <h3 class="text-2xl font-bold uppercase tracking-tighter">UI/UX Audit: MyBCA</h3>
+                        <p class="text-cream/60">Analisis Kognitif & Evaluasi Antarmuka Pengguna</p>
+                    </div>
+                    <div class="hidden md:block opacity-0 group-hover:opacity-100 transition duration-500">
+                        <i data-lucide="arrow-right" class="w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row md:items-center justify-between group">
+                    <div>
+                        <span class="text-accent font-serif italic text-xl">Ongoing</span>
+                        <h3 class="text-2xl font-bold uppercase tracking-tighter">Music Project: The System</h3>
+                        <p class="text-cream/60">Lead Guitarist & Songwriter</p>
+                    </div>
+                    <div class="hidden md:block opacity-0 group-hover:opacity-100 transition duration-500">
+                        <i data-lucide="arrow-right" class="w-8 h-8"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-forest py-20 px-6 text-center mt-20">
+        <h2 class="font-serif text-3xl italic mb-6">Let's write a new chapter.</h2>
+        <div class="flex justify-center gap-6 mb-8">
+            <a href="#" class="hover:text-accent transition">GitHub</a>
+            <a href="#" class="hover:text-accent transition">Instagram</a>
+            <a href="#" class="hover:text-accent transition">Email</a>
+        </div>
+        <p class="text-xs uppercase tracking-[0.3em] text-cream/40">
+            &copy; 2026 Wildan Soleh — Built with Tailwind & Passion
+        </p>
+    </footer>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress").style.width = scrolled + "%";
+            
+            // Trigger Fade-in Animation
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        // Initial check for visible elements
+        window.onload = () => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
